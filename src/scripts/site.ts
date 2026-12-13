@@ -22,6 +22,8 @@ const menu = document.querySelector<HTMLElement>('#mobile-menu');
 const setMenu = (open: boolean, restore = false) => {
   menuButton?.setAttribute('aria-expanded', String(open));
   menuButton?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  const menuLabel = menuButton?.querySelector('span');
+  if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
   if (menu) { menu.hidden = !open; menu.classList.toggle('is-open', open); }
   if (restore) menuButton?.focus();
 };
@@ -64,14 +66,17 @@ if (brief) {
     const href = `mailto:si.anuragtyagi@gmail.com?subject=${encodeURIComponent(`Studio enquiry — ${topic}`)}&body=${encodeURIComponent(body)}`;
     const status = brief.querySelector<HTMLElement>('.form-status');
     if (status) {
-      status.replaceChildren(document.createTextNode('Your email draft is ready. If your mail app doesn’t open, '));
-      const retry = document.createElement('a'); retry.href = href; retry.textContent = 'open the draft again'; status.append(retry, document.createTextNode(' or send your brief to si.anuragtyagi@gmail.com. Nothing has been sent by this site.'));
+      status.replaceChildren(document.createTextNode('Your email draft is ready. Nothing has been sent by this site. If your mail app doesn’t open, use the link below or email si.anuragtyagi@gmail.com.'));
+      const retry = document.createElement('a'); retry.href = href;
+      const retryLabel = document.createElement('span'); retryLabel.textContent = 'Open email draft'; retry.append(retryLabel);
+      const mailIcon = brief.querySelector('button[type="submit"] svg')?.cloneNode(true); if (mailIcon) retry.append(mailIcon);
+      status.append(retry);
     }
     location.href = href;
   });
 }
 
-// Optional motion: no dependencies, no hidden native cursor, no scroll listeners.
+// Optional, layered motion. All listeners and animations stop for touch/reduced motion.
 const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
 let teardownMotion: (() => void) | undefined;
 function configureMotion() {
@@ -106,6 +111,36 @@ function configureMotion() {
     }, { passive: true, signal });
     zone.addEventListener('pointerleave', () => animate('perspective(1100px) rotateX(0) rotateY(0) translate(0,0)'), { signal });
   });
-  teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active'); };
+  document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(scene => {
+    const grid = scene.querySelector<HTMLElement>('.art-grid');
+    if (!grid) return;
+    const move = (x: number, y: number) => {
+      animations.get(grid)?.cancel();
+      animations.set(grid, grid.animate({ transform: `translate(${x}px,${y}px) scale(1.08)` }, { duration: 500, fill: 'forwards', easing: 'ease-out' }));
+    };
+    scene.addEventListener('pointermove', event => {
+      const rect = scene.getBoundingClientRect();
+      move(-(event.clientX - rect.left - rect.width / 2) / rect.width * 28, -(event.clientY - rect.top - rect.height / 2) / rect.height * 28);
+    }, { passive: true, signal });
+    scene.addEventListener('pointerleave', () => move(0, 0), { signal });
+  });
+  const scrollScenes = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+  let scrollFrame = 0;
+  const updateParallax = () => {
+    scrollFrame = 0;
+    scrollScenes.forEach(scene => {
+      const layer = scene.querySelector<HTMLElement>('.parallax-layer');
+      if (!layer) return;
+      const rect = scene.getBoundingClientRect();
+      const offset = Math.max(-18, Math.min(18, (innerHeight / 2 - rect.top - rect.height / 2) * .045));
+      animations.get(layer)?.cancel();
+      animations.set(layer, layer.animate({ transform: `translateY(${offset}px)` }, { duration: 0, fill: 'forwards' }));
+    });
+  };
+  const scheduleParallax = () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateParallax); };
+  addEventListener('scroll', scheduleParallax, { passive: true, signal });
+  addEventListener('resize', scheduleParallax, { passive: true, signal });
+  updateParallax();
+  teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); if (scrollFrame) cancelAnimationFrame(scrollFrame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active'); };
 }
 configureMotion(); motion.addEventListener('change', configureMotion);

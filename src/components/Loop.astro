@@ -4,7 +4,7 @@ const { compact = false } = Astro.props;
 <div class:list={['loop-art', { compact }]} aria-hidden="true" data-parallax>
   <div class="art-grid"></div>
   <span class="art-coordinate coordinate-top">FIG. 01 / CONTINUOUS POSSIBILITY</span>
-  <div class="loop-object" data-tilt>
+  <div class="parallax-layer"><div class="loop-object" data-tilt>
     <svg class="loop-sculpture" viewBox="0 0 600 600" fill="none">
       <defs>
         <linearGradient id="ribbon" x1="120" y1="90" x2="490" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#F0EEE9"/><stop offset=".18" stop-color="#C9A96E"/><stop offset=".38" stop-color="#567668"/><stop offset=".53" stop-color="#0B3D2E"/><stop offset=".69" stop-color="#C9A96E"/><stop offset=".84" stop-color="#F0EEE9"/><stop offset="1" stop-color="#476657"/></linearGradient>
@@ -24,6 +24,6 @@ const { compact = false } = Astro.props;
       </g>
       <path d="M45 300h24m-12-12v24m474-12h24m-12-12v24" stroke="#C9A96E" stroke-opacity=".5"/>
     </svg>
-  </div>
+  </div></div>
   <div class="art-caption"><span>DESIGN ↔ ENGINEERING</span><span>∞</span><span>ONE CONTINUOUS LOOP</span></div>
 </div>
