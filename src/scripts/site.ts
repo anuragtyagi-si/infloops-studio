@@ -22,6 +22,8 @@ const menu = document.querySelector<HTMLElement>('#mobile-menu');
 const setMenu = (open: boolean, restore = false) => {
   menuButton?.setAttribute('aria-expanded', String(open));
   menuButton?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  const menuLabel = menuButton?.querySelector('span');
+  if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
   if (menu) { menu.hidden = !open; menu.classList.toggle('is-open', open); }
   if (restore) menuButton?.focus();
 };
@@ -64,8 +66,11 @@ if (brief) {
     const href = `mailto:si.anuragtyagi@gmail.com?subject=${encodeURIComponent(`Studio enquiry — ${topic}`)}&body=${encodeURIComponent(body)}`;
     const status = brief.querySelector<HTMLElement>('.form-status');
     if (status) {
-      status.replaceChildren(document.createTextNode('Your email draft is ready. If your mail app doesn’t open, '));
-      const retry = document.createElement('a'); retry.href = href; retry.textContent = 'open the draft again'; status.append(retry, document.createTextNode(' or send your brief to si.anuragtyagi@gmail.com. Nothing has been sent by this site.'));
+      status.replaceChildren(document.createTextNode('Your email draft is ready. Nothing has been sent by this site. If your mail app doesn’t open, use the link below or email si.anuragtyagi@gmail.com.'));
+      const retry = document.createElement('a'); retry.href = href;
+      const retryLabel = document.createElement('span'); retryLabel.textContent = 'Open email draft'; retry.append(retryLabel);
+      const mailIcon = brief.querySelector('button[type="submit"] svg')?.cloneNode(true); if (mailIcon) retry.append(mailIcon);
+      status.append(retry);
     }
     location.href = href;
   });

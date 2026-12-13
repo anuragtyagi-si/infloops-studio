@@ -3,6 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import Link from '../components/Link.astro';
 import { url } from '../data/site';
 ---
-<Layout title="Page not found" description="That page is outside the loop. Return to infloops.studio and explore the studio’s work.">
+<Layout title="Page not found" description="That page is outside the loop. Return to infloops.studio and explore the studio’s work." canonicalPath={url('404.html')} noindex>
   <section class="page-intro not-found wrap"><span class="eyebrow">404 / OUTSIDE THE LOOP</span><h1>A small detour.<br/><em>Let’s get you back.</em></h1><p>The page you’re looking for isn’t here.</p><Link href={url()}>Back to the studio</Link></section>
 </Layout>
