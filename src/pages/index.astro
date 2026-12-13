@@ -6,6 +6,7 @@ import Project from '../components/Project.astro';
 import Icon from '../components/Icon.astro';
 import CTA from '../components/CTA.astro';
 import { projects, services, url } from '../data/site';
+const featuredProjects = projects.slice(0, 2);
 ---
 <Layout title="Independent digital studio" description="Good ideas. Built to work. infloops.studio is Anurag Tyagi’s independent studio for considered websites, full-stack applications, dashboards, and automation." current="Home">
   <section class="hero wrap" aria-labelledby="hero-title">
@@ -15,9 +16,9 @@ import { projects, services, url } from '../data/site';
   </section>
   <div class="capability-strip"><div class="wrap"><span>STRATEGY TO SCREEN</span><span>Design</span><i>✳</i><span>Development</span><i>✳</i><span>Systems</span><i>✳</i><span>Automation</span><span class="strip-end">THOUGHTFULLY CONNECTED</span></div></div>
   <section class="section wrap work-section" id="selected-work" aria-labelledby="work-heading">
-    <div class="section-top"><span class="eyebrow"><span class="small-cross">+</span> SELECTED WORK / 01—02</span><span class="section-aside">A LITTLE PROOF, NOT A PITCH.</span></div>
+    <div class="section-top"><span class="eyebrow"><span class="small-cross">+</span> SELECTED WORK / 01—{String(featuredProjects.length).padStart(2, '0')}</span><span class="section-aside">A LITTLE PROOF, NOT A PITCH.</span></div>
     <div class="section-heading"><h2 id="work-heading">Different challenges.<br/><em>One considered approach.</em></h2><Link href={url('work/')} variant="text">View all work</Link></div>
-    <div class="home-project-grid">{projects.slice(0, 2).map(project => <Project project={project}/>)}</div>
+    <div class="home-project-grid">{featuredProjects.map(project => <Project project={project} total={featuredProjects.length}/>)}</div>
     <a class="portfolio-line" href="https://anuragtyagi-si.github.io/portfolio/" target="_blank" rel="noopener noreferrer"><span class="small-cross">+</span><span>Explore the personal side.</span><span class="muted">Anurag’s Apex AT portfolio</span><Icon name="briefcase"/><span class="sr-only"> (opens in a new tab)</span></a>
   </section>
   <section class="services-section" aria-labelledby="services-heading"><div class="wrap section">

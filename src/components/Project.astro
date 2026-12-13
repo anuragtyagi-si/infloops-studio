@@ -1,14 +1,14 @@
 ---
 import { url, projects } from '../data/site';
 import Link from './Link.astro';
-interface Props { project: typeof projects[number]; detailed?: boolean }
-const { project, detailed = false } = Astro.props;
+interface Props { project: typeof projects[number]; detailed?: boolean; total?: number }
+const { project, detailed = false, total = projects.length } = Astro.props;
 const Heading = detailed ? 'h2' : 'h3';
 const priorityImage = detailed && project.number === '01';
 ---
 <article class:list={['project', `project-${project.id}`, { 'project-detailed': detailed }]} id={project.id}>
   <a class="project-visual" href={detailed ? project.link : url(`work/#${project.id}`)} {...detailed ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
-    <div class="project-visual-top"><span>{project.type}</span><span>{project.number} / 03</span></div>
+    <div class="project-visual-top"><span>{project.type}</span><span>{project.number} / {String(total).padStart(2, '0')}</span></div>
     <div class="browser-frame" data-tilt>
       <div class="browser-top" aria-hidden="true"><span class="browser-dots">● ● ●</span><span>{project.id === 'infloop' ? 'infloop / live demo' : project.id === 'udasina' ? 'udasina foundation / preview' : 'apex at / portfolio'}</span></div>
       <picture>
