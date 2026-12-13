@@ -56,7 +56,7 @@ const schema = {
         <div class="nav-actions">
           <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><Icon name="sun" class="sun-icon" size={18}/><Icon name="moon" class="moon-icon" size={18}/><span class="theme-label">Theme</span></button>
           <a class="nav-contact" href={url('contact/')}><span>Let’s talk</span><Icon name="arrow" size={17}/></a>
-          <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><Icon name="menu" class="menu-open"/><Icon name="close" class="menu-close"/><span>Menu</span></button>
+          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><Icon name="menu" class="menu-open"/><Icon name="close" class="menu-close"/><span>Menu</span></button>
         </div>
       </div>
       <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation">{nav.map(([label, path], index) => <a href={url(path)} aria-current={current === label ? 'page' : undefined}><span class="menu-number">0{index + 1}</span>{label}<Icon name="arrow"/></a>)}<p>INDEPENDENT STUDIO. CONSIDERED DIGITAL WORK.</p></nav>

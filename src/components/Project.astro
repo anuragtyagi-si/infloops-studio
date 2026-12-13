@@ -10,7 +10,7 @@ const { project, detailed = false } = Astro.props;
     <div class="browser-frame" data-tilt>
       <div class="browser-top"><span class="browser-dots">● ● ●</span><span>{project.id === 'infloop' ? 'infloop / live demo' : project.id === 'udasina' ? 'udasina foundation / preview' : 'apex at / portfolio'}</span></div>
       <picture>
-        <source type="image/avif" srcset={`${url(`images/${project.image}-640.avif`)} 640w, ${url(`images/${project.image}-1280.avif`)} 1280w`} sizes={detailed ? '(min-width: 1000px) 62vw, 90vw' : '(min-width: 768px) 44vw, 90vw'} />
+        <source type="image/avif" srcset={`${url(`images/${project.image}-640.avif`)} 640w, ${url(`images/${project.image}-1280.avif`)} 1280w, ${url(`images/${project.image}-1600.avif`)} 1600w`} sizes={detailed ? '(min-width: 1600px) 740px, (min-width: 700px) 46vw, calc(100vw - 82px)' : '(min-width: 1600px) 650px, (min-width: 700px) calc((100vw - 168px) / 2), calc(100vw - 88px)'} />
         <img src={url(`images/${project.image}-1280.webp`)} width="1280" height="800" loading="lazy" decoding="async" alt={project.alt} />
       </picture>
     </div>

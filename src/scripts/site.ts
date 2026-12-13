@@ -21,7 +21,7 @@ const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const menu = document.querySelector<HTMLElement>('#mobile-menu');
 const setMenu = (open: boolean, restore = false) => {
   menuButton?.setAttribute('aria-expanded', String(open));
-  menuButton?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  menuButton?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   if (menu) { menu.hidden = !open; menu.classList.toggle('is-open', open); }
   if (restore) menuButton?.focus();
 };
