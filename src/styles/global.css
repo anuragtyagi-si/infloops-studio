@@ -43,7 +43,7 @@ main:focus{outline:none}
 .brand{font-size:22px;font-weight:650;letter-spacing:-.07em;display:inline-flex;align-items:center;gap:12px;white-space:nowrap;line-height:1;min-height:44px}
 .brand-suffix{font-weight:400;color:var(--muted)}
 .desktop-nav{display:flex;align-items:center;gap:26px}
-.desktop-nav a{font-size:12px;position:relative;min-height:44px;display:flex;align-items:center}
+.desktop-nav a{font-size:12px;position:relative;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center}
 .desktop-nav a::after{content:'';position:absolute;bottom:3px;height:2px;left:0;right:100%;background:var(--ink);transition:right .2s}
 .desktop-nav a:hover::after,.desktop-nav a[aria-current=page]::after{right:0}
 .nav-actions{display:flex;align-items:center;gap:20px}

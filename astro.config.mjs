@@ -7,7 +7,7 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/infloops-studio',
   trailingSlash: 'always',
   integrations: [sitemap()],
-  vite: { plugins: [tailwind()] },
+  vite: { plugins: [tailwind()], build: { assetsInlineLimit: 0 } },
   build: { inlineStylesheets: 'never' },
   devToolbar: { enabled: false },
 });
