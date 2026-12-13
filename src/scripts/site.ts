@@ -111,6 +111,19 @@ function configureMotion() {
     }, { passive: true, signal });
     zone.addEventListener('pointerleave', () => animate('perspective(1100px) rotateX(0) rotateY(0) translate(0,0)'), { signal });
   });
+  document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(scene => {
+    const grid = scene.querySelector<HTMLElement>('.art-grid');
+    if (!grid) return;
+    const move = (x: number, y: number) => {
+      animations.get(grid)?.cancel();
+      animations.set(grid, grid.animate({ transform: `translate(${x}px,${y}px) scale(1.08)` }, { duration: 500, fill: 'forwards', easing: 'ease-out' }));
+    };
+    scene.addEventListener('pointermove', event => {
+      const rect = scene.getBoundingClientRect();
+      move(-(event.clientX - rect.left - rect.width / 2) / rect.width * 28, -(event.clientY - rect.top - rect.height / 2) / rect.height * 28);
+    }, { passive: true, signal });
+    scene.addEventListener('pointerleave', () => move(0, 0), { signal });
+  });
   teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active'); };
 }
 configureMotion(); motion.addEventListener('change', configureMotion);

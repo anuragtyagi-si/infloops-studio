@@ -247,6 +247,11 @@ html:not(.js) #project-brief{display:none}
 /* Keep the brief readable and the decorative caption clear at phone widths. */
 @media(max-width:699px){.coordinate-top{display:none}.brief-intro,.field label,.field label>span,.form-status,.copy-email,.copy-status{font-size:12px}.field input,.field select,.field textarea{font-size:16px}}
 .field input,.field select,.field textarea{font-size:16px}
+h1,h2,h3{overflow-wrap:anywhere}
+.hero-bottom{flex-wrap:wrap}
+.footer-email,.direct-email{max-width:100%;overflow-wrap:anywhere}
 .page-meta,.footer-bottom{flex-wrap:wrap}
 .form-status a{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin-top:8px;padding-block:8px}
 @media(max-width:1199px){.art-coordinate,.art-caption{display:none}}
+@media(max-width:699px){.cta-row h2{font-size:clamp(40px,14vw,64px)}.hero h1{font-size:clamp(44px,15vw,80px)}}
+@media(max-width:420px){.nav-wrap{width:calc(100% - 32px);height:auto;min-height:72px;flex-wrap:wrap;gap:8px;padding-block:12px}.nav-wrap .brand{font-size:18px;gap:6px}.nav-wrap .brand>svg{width:24px}.nav-actions{gap:8px}.mobile-nav{max-height:calc(100dvh - 144px)}}
