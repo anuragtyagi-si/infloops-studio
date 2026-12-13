@@ -5,7 +5,7 @@ interface Props { project: typeof projects[number]; detailed?: boolean }
 const { project, detailed = false } = Astro.props;
 ---
 <article class:list={['project', `project-${project.id}`, { 'project-detailed': detailed }]} id={project.id}>
-  <a class="project-visual" href={detailed ? project.link : url(`work/#${project.id}`)} {...detailed ? { target: '_blank', rel: 'noopener noreferrer' } : {}} aria-label={`${detailed ? project.label : 'View project'}: ${project.name}${detailed ? ' (opens in a new tab)' : ''}`}>
+  <a class="project-visual" href={detailed ? project.link : url(`work/#${project.id}`)} {...detailed ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
     <div class="project-visual-top"><span>{project.type}</span><span>{project.number} / 03</span></div>
     <div class="browser-frame" data-tilt>
       <div class="browser-top"><span class="browser-dots">● ● ●</span><span>{project.id === 'infloop' ? 'infloop / live demo' : project.id === 'udasina' ? 'udasina foundation / preview' : 'apex at / portfolio'}</span></div>
@@ -15,6 +15,7 @@ const { project, detailed = false } = Astro.props;
       </picture>
     </div>
     <span class="visual-label">{project.status}</span>
+    <span class="sr-only">{detailed ? `${project.label} (opens in a new tab)` : `View project: ${project.name}`}</span>
   </a>
   <div class="project-info">
     <div class="project-heading"><h3>{project.name}</h3><span class="project-index">/{project.number}</span></div>
