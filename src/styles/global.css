@@ -59,6 +59,7 @@ main:focus{outline:none}
 .menu-toggle[aria-expanded=true] .menu-close{display:block}
 .mobile-nav{padding:12px 24px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
 .mobile-nav[hidden]{display:none}
+.js .mobile-nav:not(.is-open){display:none}
 .mobile-nav a{display:flex;gap:20px;align-items:center;font-size:28px;letter-spacing:-.04em;padding:14px 0;border-bottom:1px solid var(--line);line-height:1.2}
 .mobile-nav a svg{margin-left:auto}
 .mobile-nav .menu-number{font-size:10px;letter-spacing:.05em;color:var(--muted)}
