@@ -114,9 +114,9 @@ main:focus{outline:none}
 .project-visual-top{display:flex;gap:20px;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:30px}
 .project-visual-top>span:first-child{max-width:75%}
 .browser-frame{border:1px solid #62776c66;border-bottom:0;border-radius:6px 6px 0 0;background:#08291d;box-shadow:0 10px 30px #132b2230;transform-origin:50% 80%;transition:translate .3s;overflow:hidden}
-.browser-top{height:22px;background:#f0eee9;display:flex;align-items:center;gap:12px;font-size:12px;line-height:1;color:#546358;padding-inline:8px;border-bottom:1px solid #ccd1c9}
-.browser-dots{font-size:12px;letter-spacing:2px;color:#879185}
-.browser-top>span:last-child{margin-inline:auto;padding-right:24px}
+.browser-top{min-height:28px;background:#f0eee9;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:10px;font-size:12px;line-height:1.4;color:#546358;padding:4px 8px;border-bottom:1px solid #ccd1c9}
+.browser-dots{white-space:nowrap;font-size:12px;letter-spacing:2px;color:#879185}
+.browser-top>span:last-child{min-width:0;text-align:center;overflow-wrap:anywhere}
 .browser-frame picture{display:block;aspect-ratio:1.6;overflow:hidden}
 .browser-frame img{width:100%;height:100%;object-fit:cover;object-position:top}
 .visual-label{position:relative;display:inline-block;margin:20px 0 18px;font-size:12px;letter-spacing:.01em;font-weight:600}
