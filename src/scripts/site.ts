@@ -76,7 +76,7 @@ if (brief) {
   });
 }
 
-// Optional motion: no dependencies, no hidden native cursor, no scroll listeners.
+// Optional, layered motion. All listeners and animations stop for touch/reduced motion.
 const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
 let teardownMotion: (() => void) | undefined;
 function configureMotion() {
@@ -124,6 +124,23 @@ function configureMotion() {
     }, { passive: true, signal });
     scene.addEventListener('pointerleave', () => move(0, 0), { signal });
   });
-  teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active'); };
+  const scrollScenes = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+  let scrollFrame = 0;
+  const updateParallax = () => {
+    scrollFrame = 0;
+    scrollScenes.forEach(scene => {
+      const layer = scene.querySelector<HTMLElement>('.parallax-layer');
+      if (!layer) return;
+      const rect = scene.getBoundingClientRect();
+      const offset = Math.max(-18, Math.min(18, (innerHeight / 2 - rect.top - rect.height / 2) * .045));
+      animations.get(layer)?.cancel();
+      animations.set(layer, layer.animate({ transform: `translateY(${offset}px)` }, { duration: 0, fill: 'forwards' }));
+    });
+  };
+  const scheduleParallax = () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateParallax); };
+  addEventListener('scroll', scheduleParallax, { passive: true, signal });
+  addEventListener('resize', scheduleParallax, { passive: true, signal });
+  updateParallax();
+  teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); if (scrollFrame) cancelAnimationFrame(scrollFrame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active'); };
 }
 configureMotion(); motion.addEventListener('change', configureMotion);
