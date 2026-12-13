@@ -12,13 +12,18 @@ Node 24 is required. With nvm: `nvm use`, then `npm ci`.
 - `npm run preview` — serve the production build
 - `npm run audit:site` — check generated routes, internal references and CSP
 
+For a production validation pass, run `npm run check`, `npm run build`, then
+`npm run audit:site`. The audit reads the generated `dist/` output, so build first.
+These are the scripts defined in `package.json`; no separate lint or test script
+is configured.
+
 ## Publishing
 
 The Pages workflow builds the production site on pushes to main, validates pull requests, and supports manual dispatch for an owner preview from a feature branch. Set repository Settings → Pages → Source to GitHub Actions. No custom domain is configured: infloops.studio is the brand, not a claim of domain ownership. For a future domain, set SITE_URL and BASE_PATH in the build environment, then add DNS and configure Pages separately.
 
 ## Content and interaction
 
-Content lives in `src/data/site.ts`. Project images are real captures supplied by the existing portfolio repository, not generated product mock-ups. Udasina Foundation is always described as in progress — launching soon. No commercial results, clients, testimonials or service rates are invented.
+Content lives in `src/data/site.ts`. Project images are captures of the real project previews, not generated product mock-ups. Home shows two featured project cards; Work shows all three evidenced projects. Udasina Foundation is always described as in progress — launching soon. Service descriptions are capabilities to scope, not claims of past client results. No commercial results, clients, testimonials or service rates are invented.
 
 The contact brief opens a prefilled email in the visitor's mail app; it does not submit data to a server. Its direct email fallback works without JavaScript. No analytics, trackers or third-party runtime requests. Motion and the cursor ornament are disabled for reduced-motion and coarse-pointer users. The native cursor is never hidden.
 
