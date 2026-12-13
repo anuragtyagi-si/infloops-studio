@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#F0EEE9"/><path d="M60 105h1080M60 545h1080" stroke="#bcc5b9"/>
+<text x="60" y="65" fill="#0B3D2E" font-family="sans-serif" font-weight="600" font-size="28" letter-spacing="-1">infloops.studio</text>
+<text x="60" y="168" fill="#53665c" font-family="sans-serif" font-size="13" letter-spacing="3">INDEPENDENT DIGITAL STUDIO</text>
+<text x="54" y="295" fill="#0B3D2E" font-family="sans-serif" font-size="92" letter-spacing="-6">Good ideas.</text>
+<text x="54" y="401" fill="#0B3D2E" font-family="sans-serif" font-size="92" letter-spacing="-6">Built to work.</text>
+<text x="60" y="490" fill="#53665c" font-family="sans-serif" font-size="18">Considered design. Connected systems.</text>
+<text x="60" y="590" fill="#0B3D2E" font-family="sans-serif" font-size="14" letter-spacing="1">ANURAG TYAGI / SOLUTION ARCHITECT &amp; FDE</text>
+<path d="M890 170a150 150 0 0 1 150 150v175H740V320a150 150 0 0 1 150-150" fill="#0B3D2E"/>
+<g transform="rotate(-25 890 325)" fill="none" stroke="#C9A96E" stroke-width="20"><ellipse cx="864" cy="325" rx="55" ry="104"/><ellipse cx="912" cy="325" rx="55" ry="104"/></g>
+</svg>

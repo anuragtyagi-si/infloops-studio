@@ -1,0 +1,8 @@
+---
+import Link from './Link.astro';
+import { url } from '../data/site';
+---
+<section class="cta-section wrap" aria-labelledby="cta-heading">
+  <div class="section-kicker"><span class="dot"></span> THE NEXT GOOD THING STARTS WITH A CONVERSATION</div>
+  <div class="cta-row"><h2 id="cta-heading">Have something<br/>in <em>mind?</em></h2><div><p>A new website, a product idea, or a workflow that could work better. Let’s find the right way forward.</p><Link href={url('contact/')} icon="mail">Tell me about it</Link></div></div>
+</section>

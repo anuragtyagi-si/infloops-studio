@@ -1,0 +1,29 @@
+---
+import { url, projects } from '../data/site';
+import Link from './Link.astro';
+interface Props { project: typeof projects[number]; detailed?: boolean }
+const { project, detailed = false } = Astro.props;
+---
+<article class:list={['project', `project-${project.id}`, { 'project-detailed': detailed }]} id={project.id}>
+  <a class="project-visual" href={detailed ? project.link : url(`work/#${project.id}`)} {...detailed ? { target: '_blank', rel: 'noopener noreferrer' } : {}} aria-label={`${detailed ? project.label : 'View project'}: ${project.name}${detailed ? ' (opens in a new tab)' : ''}`}>
+    <div class="project-visual-top"><span>{project.type}</span><span>{project.number} / 03</span></div>
+    <div class="browser-frame" data-tilt>
+      <div class="browser-top"><span class="browser-dots">● ● ●</span><span>{project.id === 'infloop' ? 'infloop / live demo' : project.id === 'udasina' ? 'udasina foundation / preview' : 'apex at / portfolio'}</span></div>
+      <picture>
+        <source type="image/avif" srcset={`${url(`images/${project.image}-640.avif`)} 640w, ${url(`images/${project.image}-1280.avif`)} 1280w`} sizes={detailed ? '(min-width: 1000px) 62vw, 90vw' : '(min-width: 768px) 44vw, 90vw'} />
+        <img src={url(`images/${project.image}-1280.webp`)} width="1280" height="800" loading="lazy" decoding="async" alt={project.alt} />
+      </picture>
+    </div>
+    <span class="visual-label">{project.status}</span>
+  </a>
+  <div class="project-info">
+    <div class="project-heading"><h3>{project.name}</h3><span class="project-index">/{project.number}</span></div>
+    <p>{project.description}</p>
+    {detailed && <p>{project.detail}</p>}
+    <ul class="tags" aria-label="Technologies">{project.stack.map(item => <li>{item}</li>)}</ul>
+    <div class="project-links">
+      <Link href={detailed ? project.link : url(`work/#${project.id}`)} variant="text" external={detailed}>{detailed ? project.label : 'View project'}</Link>
+      {detailed && project.secondary && <Link href={project.secondary} variant="text" external>{project.secondaryLabel}</Link>}
+    </div>
+  </div>
+</article>
