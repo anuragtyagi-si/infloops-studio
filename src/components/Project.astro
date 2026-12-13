@@ -3,6 +3,8 @@ import { url, projects } from '../data/site';
 import Link from './Link.astro';
 interface Props { project: typeof projects[number]; detailed?: boolean }
 const { project, detailed = false } = Astro.props;
+const Heading = detailed ? 'h2' : 'h3';
+const priorityImage = detailed && project.number === '01';
 ---
 <article class:list={['project', `project-${project.id}`, { 'project-detailed': detailed }]} id={project.id}>
   <a class="project-visual" href={detailed ? project.link : url(`work/#${project.id}`)} {...detailed ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
@@ -11,14 +13,14 @@ const { project, detailed = false } = Astro.props;
       <div class="browser-top"><span class="browser-dots">● ● ●</span><span>{project.id === 'infloop' ? 'infloop / live demo' : project.id === 'udasina' ? 'udasina foundation / preview' : 'apex at / portfolio'}</span></div>
       <picture>
         <source type="image/avif" srcset={`${url(`images/${project.image}-640.avif`)} 640w, ${url(`images/${project.image}-1280.avif`)} 1280w, ${url(`images/${project.image}-1600.avif`)} 1600w`} sizes={detailed ? '(min-width: 1600px) 740px, (min-width: 700px) 46vw, calc(100vw - 82px)' : '(min-width: 1600px) 650px, (min-width: 700px) calc((100vw - 168px) / 2), calc(100vw - 88px)'} />
-        <img src={url(`images/${project.image}-1280.webp`)} width="1280" height="800" loading="lazy" decoding="async" alt={project.alt} />
+        <img src={url(`images/${project.image}-1280.webp`)} width="1280" height="800" loading={priorityImage ? 'eager' : 'lazy'} fetchpriority={priorityImage ? 'high' : undefined} decoding="async" alt={project.alt} />
       </picture>
     </div>
     <span class="visual-label">{project.status}</span>
     <span class="sr-only">{detailed ? `${project.label} (opens in a new tab)` : `View project: ${project.name}`}</span>
   </a>
   <div class="project-info">
-    <div class="project-heading"><h3>{project.name}</h3><span class="project-index">/{project.number}</span></div>
+    <div class="project-heading"><Heading>{project.name}</Heading><span class="project-index">/{project.number}</span></div>
     <p>{project.description}</p>
     {detailed && <p>{project.detail}</p>}
     <ul class="tags" aria-label="Technologies">{project.stack.map(item => <li>{item}</li>)}</ul>
