@@ -10,7 +10,7 @@ export const projects = [
     detail: 'A product concept taken beyond the landing page. A React frontend connects to a Node.js API and PostgreSQL, bringing the interface and application architecture together.',
     stack: ['React', 'Three.js', 'Node.js', 'PostgreSQL'],
     link: 'https://anuragtyagi-si.github.io/infloop/', label: 'Explore live demo',
-    secondary: 'https://infloop-api.onrender.com', secondaryLabel: 'Demo API',
+    secondary: 'https://infloop-api.onrender.com/health', secondaryLabel: 'Demo API health',
   },
   {
     id: 'udasina', number: '02', name: 'Udasina Foundation', type: 'Web design & development',
