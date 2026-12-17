@@ -4,7 +4,7 @@ import Project from '../components/Project.astro';
 import CTA from '../components/CTA.astro';
 import { projects } from '../data/site';
 ---
-<Layout title="Selected work" description="Explore infloop’s live product demo, Udasina Foundation’s in-progress website, and Anurag Tyagi’s Apex AT portfolio. Real projects, clearly presented." current="Work">
+<Layout title="Selected work" description="Explore the infloops.studio live demo, Udasina Foundation’s live website, and Anurag Tyagi’s portfolio. Real projects, clearly presented." current="Work">
   <section class="page-intro wrap"><div class="eyebrow"><span class="small-cross">+</span> SELECTED WORK / THE STUDIO IN PRACTICE</div><div class="page-title-row"><h1>Not just ideas.<br/><em>Working things.</em></h1><p>From a connected product demo to an institutional digital home. A closer look at the thinking and the build.</p></div><div class="page-meta"><span>INDEPENDENT BUILDS & WORK IN PROGRESS</span><span>01 — 03</span></div></section>
   <section class="work-collection wrap" aria-label="Project collection">{projects.map(project => <Project project={project} detailed/>)}</section>
   <CTA/>

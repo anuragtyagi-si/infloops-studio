@@ -10,7 +10,7 @@ const priorityImage = detailed && project.number === '01';
   <a class="project-visual" href={detailed ? project.link : url(`work/#${project.id}`)} {...detailed ? { target: '_blank', rel: 'noopener noreferrer' } : {}}>
     <div class="project-visual-top"><span>{project.type}</span><span>{project.number} / {String(total).padStart(2, '0')}</span></div>
     <div class="browser-frame" data-tilt>
-      <div class="browser-top" aria-hidden="true"><span class="browser-dots">● ● ●</span><span>{project.id === 'infloop' ? 'infloop / live demo' : project.id === 'udasina' ? 'udasina foundation / preview' : 'apex at / portfolio'}</span></div>
+      <div class="browser-top" aria-hidden="true"><span class="browser-dots">● ● ●</span><span>{project.id === 'infloop' ? 'infloops.studio / live demo' : project.id === 'udasina' ? 'udasina foundation / preview' : 'apex at / portfolio'}</span></div>
       <picture>
         <source type="image/avif" srcset={`${url(`images/${project.image}-640.avif`)} 640w, ${url(`images/${project.image}-1280.avif`)} 1280w, ${url(`images/${project.image}-1600.avif`)} 1600w`} sizes={detailed ? '(min-width: 1600px) 740px, (min-width: 700px) 46vw, calc(100vw - 82px)' : '(min-width: 1600px) 650px, (min-width: 700px) calc((100vw - 168px) / 2), calc(100vw - 88px)'} />
         <img src={url(`images/${project.image}-1280.webp`)} width="1280" height="800" loading={priorityImage ? 'eager' : 'lazy'} fetchpriority={priorityImage ? 'high' : undefined} decoding="async" alt={project.alt} />
