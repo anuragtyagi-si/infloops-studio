@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Link from '../components/Link.astro';
+import Loop from '../components/Loop.astro';
+import Project from '../components/Project.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { projects, services, url } from '../data/site';
+const featuredProjects = projects.slice(0, 2);
+---
+<Layout title="Creator performance, looped" description="infloops.studio is building a creator-performance system — Seed, Capture, Prove, Remix. Founded 11 Nov 2026 by Anurag Tyagi." current="Home">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-eyebrow"><span class="eyebrow"><span class="small-cross">+</span> CREATOR × PERFORMANCE</span><span class="hero-location">EST. 11 NOV 2026 / CREATOR PERFORMANCE</span></div>
+    <div class="hero-main"><div class="hero-copy"><h1 id="hero-title">Influence, <em>looped</em><br/>into performance.</h1><p>Creators seed the demand. Media captures it.<br/>Measurement tells the next brief<br class="desktop-break"/> what actually worked.</p><div class="hero-actions"><Link href={url('work/')}>See the loop</Link><Link href={url('contact/')} variant="text" icon="mail">Start a loop</Link></div></div><Loop/></div>
+    <div class="hero-bottom"><span>ANURAG TYAGI <span class="muted">/ Solution Architect & FDE</span></span><a href="#selected-work">SCROLL TO EXPLORE <Icon name="mouse" size={18}/></a></div>
+  </section>
+  <div class="capability-strip"><div class="wrap"><span>THE LOOP</span><span>Seed</span><i>✳</i><span>Capture</span><i>✳</i><span>Prove</span><i>✳</i><span>Remix</span><span class="strip-end">ONE CLOCK</span></div></div>
+  <section class="section wrap work-section" id="selected-work" aria-labelledby="work-heading">
+    <div class="section-top"><span class="eyebrow"><span class="small-cross">+</span> SELECTED WORK / 01—{String(featuredProjects.length).padStart(2, '0')}</span><span class="section-aside">A LITTLE PROOF, NOT A PITCH.</span></div>
+    <div class="section-heading"><h2 id="work-heading">One brand behind<br/><em>the loop.</em></h2><Link href={url('work/')} variant="text">View all work</Link></div>
+    <div class="home-project-grid">{featuredProjects.map(project => <Project project={project} total={featuredProjects.length}/>)}</div>
+    <a class="portfolio-line" href="https://anuragtyagi.tech/" target="_blank" rel="noopener noreferrer"><span class="small-cross">+</span><span>Explore the personal side.</span><span class="muted">Anurag Tyagi’s portfolio</span><Icon name="briefcase"/><span class="sr-only"> (opens in a new tab)</span></a>
+  </section>
+  <section class="services-section" aria-labelledby="services-heading"><div class="wrap section">
+    <div class="section-top"><span class="eyebrow"><span class="small-cross">+</span> FOUR STATIONS</span><span class="section-aside">SEED · CAPTURE · PROVE · REMIX</span></div>
+    <div class="services-intro"><h2 id="services-heading">Four stations.<br/>One <em>clock.</em></h2><div><p>Each station hands the next one a file it can actually use — a brief with a job, creative with rights cleared, a read with numbers attached, and a remix that starts smarter.</p><Link href={url('services/')} variant="text">How the loop works</Link></div></div>
+    <div class="service-list">{services.map(service => <a href={url(`services/#service-${service.number}`)}><span class="service-number">{service.number}</span><Icon name={service.icon} size={24}/><h3>{service.short}</h3><span class="service-summary">{service.number === '01' ? 'Cast against buyers, not moodboards' : service.number === '02' ? 'Paid media while creative is warm' : service.number === '03' ? 'A read with numbers attached' : 'Winners re-briefed, never from zero'}</span></a>)}</div>
+  </div></section>
+  <section class="studio-preview wrap section" aria-labelledby="studio-heading"><div class="studio-stamp" aria-hidden="true"><span>APEX / AT</span><svg viewBox="0 0 160 120" fill="none"><path d="m6 104 49-88 49 88M32 66h46M90 22h66M123 22v90" stroke="currentColor" stroke-width="3"/></svg><span>STRUCTURE. PRECISION. POSSIBILITY.</span></div><div><span class="eyebrow"><span class="small-cross">+</span> THE PERSON BEHIND THE STUDIO</span><h2 id="studio-heading">A systems mind.<br/>A human <em>perspective.</em></h2><p>I’m Anurag. I work where visual design, product thinking, and engineering connect. infloops.studio is how I bring those disciplines together — with a direct line from your brief to the person building it.</p><Link href={url('studio/')} variant="text">Meet the studio</Link></div></section>
+  <CTA/>
+</Layout>

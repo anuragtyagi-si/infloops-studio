@@ -1,0 +1,75 @@
+---
+import manropeFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import cormorantFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2?url';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { url, email } from '../data/site';
+interface Props { title: string; description: string; current?: string; canonicalPath?: string; noindex?: boolean }
+const { title, description, current = '', canonicalPath, noindex = false } = Astro.props;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
+const nav = [['Home', ''], ['Work', 'work/'], ['Services', 'services/'], ['Studio', 'studio/'], ['Contact', 'contact/']];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService',
+  name: 'infloops.studio', description: 'Independent web design and development studio by Anurag Tyagi, Solution Architect & FDE.',
+  url: new URL(url(), Astro.site).href, email, founder: { '@type': 'Person', name: 'Anurag Tyagi', jobTitle: 'Solution Architect & FDE', sameAs: ['https://github.com/anuragtyagi-si', 'https://www.linkedin.com/in/anurag-tyagi-7009302aa'] },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Digital services', itemListElement: ['Web design & development', 'Full-stack applications', 'Dashboards & SaaS interfaces', 'Excel automation'].map(name => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0B3D2E" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preload" href={manropeFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={cormorantFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <title>{title} — infloops.studio</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('brand/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="infloops.studio" />
+    <meta property="og:title" content={`${title} — infloops.studio`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(url('brand/og.png'), Astro.site)} />
+    <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="infloops.studio — Good ideas. Built to work. Independent digital studio by Anurag Tyagi." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} — infloops.studio`} /><meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(url('brand/og.png'), Astro.site)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('infloops-theme');
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href={url()} aria-label="infloops.studio home"><svg viewBox="0 0 44 32" fill="none" aria-hidden="true" width="36" height="28"><path d="M2 25 13 5l11 20M8 17h10M22 7h20M32 7v20" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg><span>infloops<span class="brand-suffix">.studio</span></span></a>
+        <nav class="desktop-nav" aria-label="Main navigation">{nav.map(([label, path]) => <a href={url(path)} aria-current={current === label ? 'page' : undefined}>{label}</a>)}</nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><Icon name="sun" class="sun-icon" size={18}/><Icon name="moon" class="moon-icon" size={18}/><span class="theme-label">Theme</span></button>
+          <a class="nav-contact" href={url('contact/')}><span>Let’s talk</span><Icon name="mail" size={17}/></a>
+          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><Icon name="menu" class="menu-open"/><Icon name="close" class="menu-close"/><span>Menu</span></button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation">{nav.map(([label, path], index) => <a href={url(path)} aria-current={current === label ? 'page' : undefined}><span class="menu-number">0{index + 1}</span>{label}<Icon name={label === 'Home' ? 'home' : label === 'Work' ? 'grid' : label === 'Services' ? 'layers' : label === 'Studio' ? 'user' : 'mail'}/></a>)}<p>A BUILDBOLD.LABS STUDIO. CONSIDERED DIGITAL WORK.</p></nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap"><div class="footer-top"><a class="brand" href={url()}><span>infloops<span class="brand-suffix">.studio</span></span></a><p>A BuildBold.Labs studio.<br/>Connected by possibility.</p><a class="footer-email" href={`mailto:${email}`}>{email}<Icon name="mail" size={18}/></a></div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} infloops.studio / Anurag Tyagi</span><div><a href="https://github.com/anuragtyagi-si" target="_blank" rel="noopener noreferrer">GitHub<Icon name="github" size={14}/><span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/anurag-tyagi-7009302aa" target="_blank" rel="noopener noreferrer">LinkedIn<Icon name="linkedin" size={14}/><span class="sr-only"> (opens in a new tab)</span></a><a href="https://anuragtyagi.tech/" target="_blank" rel="noopener noreferrer">Portfolio<Icon name="briefcase" size={14}/><span class="sr-only"> (opens in a new tab)</span></a></div><span class="footer-location">Based in India · Building for the web</span></div></div>
+    </footer>
+    <div class="cursor-orbit" aria-hidden="true"></div>
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>
