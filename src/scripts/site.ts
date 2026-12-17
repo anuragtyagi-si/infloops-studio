@@ -85,7 +85,7 @@ function configureMotion() {
   const orbit = document.querySelector<HTMLElement>('.cursor-orbit');
   const controllers: AbortController[] = [];
   const animations = new Map<HTMLElement, Animation>();
-  let frame = 0; let latest: PointerEvent | undefined;
+  let frame = 0;
   const controller = new AbortController(); controllers.push(controller);
   const signal = controller.signal;
   // Custom cursor: smooth lerp follow, expands with label over interactive elements.
