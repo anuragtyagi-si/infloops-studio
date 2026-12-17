@@ -88,17 +88,29 @@ function configureMotion() {
   let frame = 0; let latest: PointerEvent | undefined;
   const controller = new AbortController(); controllers.push(controller);
   const signal = controller.signal;
+  // Custom cursor: smooth lerp follow, expands with label over interactive elements.
+  const label = orbit?.querySelector<HTMLElement>('.cursor-label');
+  let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy, cursorFrame = 0;
+  const cursorLoop = () => {
+    cursorFrame = 0;
+    if (!orbit || document.hidden) return;
+    cx += (tx - cx) * .22; cy += (ty - cy) * .22;
+    orbit.style.transform = `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;
+    if (Math.abs(tx - cx) > .1 || Math.abs(ty - cy) > .1) cursorFrame = requestAnimationFrame(cursorLoop);
+  };
   document.addEventListener('pointermove', event => {
-    latest = event;
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0; if (!latest || !orbit) return;
-      orbit.classList.add('is-active');
-      orbit.classList.toggle('is-hover', latest.target instanceof Element && !!latest.target.closest('a,button'));
-      orbit.animate({ transform: `translate(${latest.clientX - 15}px,${latest.clientY - 15}px)` }, { duration: 180, fill: 'forwards', easing: 'ease-out' });
-    });
+    tx = event.clientX; ty = event.clientY;
+    if (!orbit) return;
+    orbit.classList.add('is-active');
+    document.body.classList.add('has-cursor');
+    const hit = event.target instanceof Element ? event.target.closest('a,button,.project-visual,.service-list>a,[data-tilt]') : null;
+    orbit.classList.toggle('is-hover', !!hit);
+    if (label) label.textContent = hit ? (hit.closest('.project-visual,.service-list>a') ? 'View' : 'Open') : '';
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(cursorLoop);
   }, { passive: true, signal });
-  document.addEventListener('pointerleave', () => orbit?.classList.remove('is-active'), { signal });
+  document.addEventListener('pointerdown', () => orbit?.classList.add('is-down'), { passive: true, signal });
+  document.addEventListener('pointerup', () => orbit?.classList.remove('is-down'), { passive: true, signal });
+  document.addEventListener('pointerleave', () => { orbit?.classList.remove('is-active'); document.body.classList.remove('has-cursor'); }, { signal });
   document.addEventListener('focusin', () => orbit?.classList.remove('is-active'), { signal });
   document.querySelectorAll<HTMLElement>('[data-tilt]').forEach(element => {
     const zone = element.closest<HTMLElement>('.loop-art,.project-visual') || element;
@@ -141,6 +153,6 @@ function configureMotion() {
   addEventListener('scroll', scheduleParallax, { passive: true, signal });
   addEventListener('resize', scheduleParallax, { passive: true, signal });
   updateParallax();
-  teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); if (scrollFrame) cancelAnimationFrame(scrollFrame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active'); };
+  teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); if (scrollFrame) cancelAnimationFrame(scrollFrame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active','is-hover','is-down'); document.body.classList.remove('has-cursor'); };
 }
 configureMotion(); motion.addEventListener('change', configureMotion);

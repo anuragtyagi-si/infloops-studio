@@ -5,9 +5,9 @@ export const projects = [
   {
     id: 'infloop', number: '01', name: 'infloops.studio', type: 'Creator-performance system & full-stack development',
     status: 'Live demo', image: 'infloop',
-    alt: 'Real infloop demo homepage showing Influence. In full loop. and the interactive campaign circuit.',
+    alt: 'Real infloops demo homepage showing Influence. In full loop. and the interactive campaign circuit.',
     description: 'An influencer campaign platform. A considered interface, an interactive 3D world, and a connected demo API — one system, one loop.',
-    detail: 'infloops.studio is infloop — one brand, one system, taken beyond the landing page. A React frontend connects to a Node.js API and PostgreSQL, bringing the interface and application architecture together.',
+    detail: 'infloops.studio is infloops — one brand, one system, taken beyond the landing page. A React frontend connects to a Node.js API and PostgreSQL, bringing the interface and application architecture together.',
     stack: ['React', 'Three.js', 'Node.js', 'PostgreSQL'],
     link: 'https://anuragtyagi-si.github.io/infloop/', label: 'Explore live demo',
     secondary: 'https://infloop-api.onrender.com/health', secondaryLabel: 'Demo API health',
