@@ -102,15 +102,19 @@ function configureMotion() {
     tx = event.clientX; ty = event.clientY;
     if (!orbit) return;
     orbit.classList.add('is-active');
-    document.body.classList.add('has-cursor');
+    document.documentElement.classList.add('has-cursor'); document.body.classList.add('has-cursor');
     const hit = event.target instanceof Element ? event.target.closest('a,button,.project-visual,.service-list>a,[data-tilt]') : null;
-    orbit.classList.toggle('is-hover', !!hit);
-    if (label) label.textContent = hit ? (hit.closest('.project-visual,.service-list>a') ? 'View' : 'Open') : '';
+    const isCard = !!hit?.closest('.project-visual,.service-list>a');
+    const isNav = !!hit && !isCard && !!hit.closest('header,nav,.desktop-nav,.mobile-nav,footer');
+    orbit.classList.toggle('is-hover', !!hit && !isNav);
+    orbit.classList.toggle('is-hover-card', isCard);
+    orbit.classList.toggle('is-hover-nav', isNav);
+    if (label) label.textContent = hit && !isNav ? (isCard ? 'View' : 'Open') : '';
     if (!cursorFrame) cursorFrame = requestAnimationFrame(cursorLoop);
   }, { passive: true, signal });
   document.addEventListener('pointerdown', () => orbit?.classList.add('is-down'), { passive: true, signal });
   document.addEventListener('pointerup', () => orbit?.classList.remove('is-down'), { passive: true, signal });
-  document.addEventListener('pointerleave', () => { orbit?.classList.remove('is-active'); document.body.classList.remove('has-cursor'); }, { signal });
+  document.addEventListener('pointerleave', () => { orbit?.classList.remove('is-active'); document.documentElement.classList.remove('has-cursor'); document.body.classList.remove('has-cursor'); }, { signal });
   document.addEventListener('focusin', () => orbit?.classList.remove('is-active'), { signal });
   document.querySelectorAll<HTMLElement>('[data-tilt]').forEach(element => {
     const zone = element.closest<HTMLElement>('.loop-art,.project-visual') || element;
@@ -153,6 +157,6 @@ function configureMotion() {
   addEventListener('scroll', scheduleParallax, { passive: true, signal });
   addEventListener('resize', scheduleParallax, { passive: true, signal });
   updateParallax();
-  teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); if (scrollFrame) cancelAnimationFrame(scrollFrame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active','is-hover','is-down'); document.body.classList.remove('has-cursor'); };
+  teardownMotion = () => { controllers.forEach(item => item.abort()); animations.forEach(item => item.cancel()); if (frame) cancelAnimationFrame(frame); if (scrollFrame) cancelAnimationFrame(scrollFrame); orbit?.getAnimations().forEach(animation => animation.cancel()); orbit?.classList.remove('is-active','is-hover','is-hover-card','is-hover-nav','is-down'); document.documentElement.classList.remove('has-cursor'); document.body.classList.remove('has-cursor'); };
 }
 configureMotion(); motion.addEventListener('change', configureMotion);
