@@ -1,1 +1,1 @@
-{ "extends": "astro/tsconfigs/strict" }
+{ "extends": "astro/tsconfigs/strict", "exclude": ["backup", "node_modules", "dist"] }
